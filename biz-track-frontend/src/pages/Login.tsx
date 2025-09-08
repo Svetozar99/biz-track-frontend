@@ -9,22 +9,38 @@ export default function Login() {
   const { login } = useAuth();
   const nav = useNavigate();
 
+  // Modal state
+  const [showModal, setShowModal] = useState(false);
+  const [modalMsg, setModalMsg] = useState("");
+  const [modalType, setModalType] = useState<"success" | "danger" | "info">("info");
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
       await login(username, password);
       nav("/dashboard");
     } catch (err) {
-      alert("Login failed. Proverite korisničko ime i lozinku.");
+      setModalType("danger");
+      setModalMsg("Login failed. Proverite korisničko ime i lozinku.");
+      setShowModal(true);
     }
+  };
+
+  const showInfo = (msg: string) => {
+    setModalType("info");
+    setModalMsg(msg);
+    setShowModal(true);
   };
 
   return (
     <div
       className="d-flex justify-content-center align-items-center vh-100"
-      style={{ background: "#f8f9fa" }} // svetla pozadina
+      style={{ background: "#f8f9fa" }}
     >
-      <div className="card shadow-lg p-4 p-md-5 rounded-4" style={{ width: "100%", maxWidth: "400px" }}>
+      <div
+        className="card shadow-lg p-4 p-md-5 rounded-4"
+        style={{ width: "100%", maxWidth: "400px" }}
+      >
         <div className="text-center mb-4">
           <h1 className="fw-bold text-primary">Dobro došli</h1>
           <p className="text-muted">Prijavite se da nastavite</p>
@@ -58,12 +74,10 @@ export default function Login() {
           <div className="d-flex justify-content-between mb-4 flex-column flex-sm-row">
             <span
               className="text-primary fw-medium mb-2 mb-sm-0"
-              onClick={() =>
-                alert("Funkcionalnost za reset lozinke još nije implementirana")
-              }
+              onClick={() => showInfo("Funkcionalnost za reset lozinke još nije implementirana.")}
               style={{ cursor: "pointer" }}
             >
-              Zaboravili ste lozinku? 
+              Zaboravili ste lozinku?
             </span>
             <span
               className="text-primary fw-medium"
@@ -86,6 +100,50 @@ export default function Login() {
           &copy; 2025 Vaš Projekat
         </div>
       </div>
+
+      {/* MODAL */}
+      {showModal && (
+        <div className="modal fade show d-block" tabIndex={-1} role="dialog">
+          <div className="modal-dialog modal-dialog-centered" role="document">
+            <div className={`modal-content border-${modalType}`}>
+              <div
+                className={`modal-header ${
+                  modalType === "danger"
+                    ? "bg-danger text-white"
+                    : modalType === "success"
+                    ? "bg-success text-white"
+                    : "bg-primary text-white"
+                }`}
+              >
+                <h5 className="modal-title">
+                  {modalType === "danger"
+                    ? "Greška"
+                    : modalType === "success"
+                    ? "Uspeh"
+                    : "Informacija"}
+                </h5>
+                <button
+                  type="button"
+                  className="btn-close btn-close-white"
+                  onClick={() => setShowModal(false)}
+                ></button>
+              </div>
+              <div className="modal-body">
+                <p>{modalMsg}</p>
+              </div>
+              <div className="modal-footer">
+                <button
+                  type="button"
+                  className={`btn btn-${modalType === "info" ? "primary" : modalType}`}
+                  onClick={() => setShowModal(false)}
+                >
+                  Zatvori
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

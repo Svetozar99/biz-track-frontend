@@ -3,6 +3,7 @@ import Sidebar from "../components/Sidebar";
 import { FaUsers, FaTasks, FaEnvelope } from "react-icons/fa";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { Card, Row, Col, ListGroup, ProgressBar, Container } from "react-bootstrap";
+import ChatWindow from "../components/ChatWindow";
 const Dashboard: React.FC = () => {
   // dummy podaci, kasnije možeš povući iz API-ja
   const clientsCount = 25;
@@ -17,10 +18,9 @@ const Dashboard: React.FC = () => {
     <div className="d-flex min-vh-100 bg-light">
       {/* Sidebar */}
       <Sidebar />
-
       {/* Glavni sadržaj */}
       <Container fluid className="p-4">
-        <h1 className="mb-4 display-5 text-primary fw-bold">Dobrodošao u Dashboard 👋</h1>
+        <h1 className="mb-4 display-5 text-primary fw-bold">Dobro došli u Dashboard!</h1>
 
         <Row className="g-4">
           {/* Broj klijenata */}
@@ -84,6 +84,8 @@ const Dashboard: React.FC = () => {
             </Card>
           </Col>
         </Row>
+        
+      <ChatWindow />
       </Container>
     </div>
   );

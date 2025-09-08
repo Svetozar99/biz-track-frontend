@@ -5,7 +5,7 @@ type User = { id: string; username: string; email: string; role: string } | null
 
 const AuthContext = createContext({
   user: null as User,
-  login: async (username: string, password: string) => {console.log('u pogresnom loginu')},
+  login: async (username: string, password: string) => {},
   logout: () => {},
   loading: false,
 });
